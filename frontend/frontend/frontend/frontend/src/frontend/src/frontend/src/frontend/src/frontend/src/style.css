@@ -1,0 +1,385 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  background: #080b16;
+  color: #edf2ff;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.desktop {
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+  padding-bottom: 100px;
+  background:
+    radial-gradient(ellipse at 15% 20%, #16274b 0%, transparent 40%),
+    radial-gradient(ellipse at 85% 70%, #251344 0%, transparent 40%),
+    #080b16;
+}
+
+.topbar {
+  height: 65px;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0c1222cc;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand svg, .brand span {
+  color: #38bdf8;
+}
+
+.top-status {
+  color: #4ade80;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.clock {
+  color: #cbd5e1;
+  font-size: 13px;
+}
+
+.welcome {
+  padding: 65px 7% 35px;
+}
+
+.welcome p {
+  color: #38bdf8;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
+}
+
+.welcome h1 {
+  font-size: clamp(30px, 5vw, 55px);
+  letter-spacing: -2px;
+}
+
+.welcome span {
+  display: block;
+  color: #94a3b8;
+  margin-top: 12px;
+}
+
+.app-launcher {
+  padding: 20px 7%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 120px));
+  gap: 25px;
+}
+
+.app-icon {
+  border: 0;
+  background: transparent;
+  color: #dbeafe;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.app-icon div {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #172b50, #21183f);
+  border: 1px solid #5b8dff55;
+  color: #67d5ff;
+  transition: .2s;
+}
+
+.app-icon svg {
+  width: 27px;
+  height: 27px;
+}
+
+.app-icon:hover div {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px #38bdf855;
+}
+
+.window {
+  position: relative;
+  margin: 30px auto;
+  width: min(700px, 90%);
+  min-height: 300px;
+  background: #10182bea;
+  border: 1px solid #526b9a66;
+  border-radius: 17px;
+  overflow: hidden;
+  box-shadow: 0 20px 70px #0008;
+}
+
+.window.focused {
+  border-color: #38bdf8;
+  box-shadow: 0 0 30px #38bdf822, 0 20px 70px #0008;
+}
+
+.window-title {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  background: #19243a;
+  border-bottom: 1px solid #ffffff12;
+}
+
+.window-title > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #7dd3fc;
+  font-size: 13px;
+}
+
+.window-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.window-actions button, .dock button {
+  background: transparent;
+  border: 0;
+  color: #cbd5e1;
+}
+
+.window-actions button:hover {
+  color: #38bdf8;
+}
+
+.window-content {
+  padding: 25px;
+  min-height: 250px;
+}
+
+.file-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 20px;
+}
+
+.file-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  padding: 20px 8px;
+  background: #ffffff08;
+  border-radius: 12px;
+  color: #7dd3fc;
+  font-size: 12px;
+}
+
+.notes-app textarea {
+  display: block;
+  width: 100%;
+  height: 180px;
+  margin: 15px 0;
+  padding: 15px;
+  border: 1px solid #334766;
+  border-radius: 12px;
+  background: #080e1b;
+  color: white;
+  resize: vertical;
+}
+
+.notes-app small, .muted {
+  color: #94a3b8;
+}
+
+.tasks-app form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tasks-app input, .calculator-app input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  background: #080e1b;
+  color: white;
+  border: 1px solid #334766;
+  border-radius: 9px;
+}
+
+.tasks-app form button, .calculator-app button {
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 9px;
+  background: #0284c7;
+  color: white;
+}
+
+.task-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px;
+  border-bottom: 1px solid #ffffff12;
+  font-size: 13px;
+}
+
+.task-row button {
+  background: transparent;
+  border: 0;
+  color: #fb7185;
+}
+
+.terminal-app {
+  min-height: 200px;
+  padding: 15px;
+  background: #050912;
+  border-radius: 10px;
+  color: #4ade80;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.terminal-output p {
+  margin-bottom: 8px;
+}
+
+.terminal-app form {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.terminal-app input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: #4ade80;
+  border: 0;
+  outline: 0;
+}
+
+.calculator-app {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.calculator-app p, .settings-app p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.settings-app h3 {
+  margin-bottom: 20px;
+}
+
+.online {
+  color: #4ade80;
+}
+
+.dock {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 17px;
+  border: 1px solid #ffffff25;
+  border-radius: 18px;
+  background: #101a2be8;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 35px #0008;
+  z-index: 20;
+}
+
+.dock button {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.dock button:hover, .dock .dock-active {
+  background: #38bdf833;
+  color: #38bdf8;
+}
+
+.dock .home-button {
+  color: #38bdf8;
+}
+
+.dock .power-button {
+  color: #fb7185;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    padding: 0 14px;
+  }
+
+  .top-status {
+    display: none;
+  }
+
+  .welcome {
+    padding: 50px 22px 25px;
+  }
+
+  .app-launcher {
+    padding: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 8px;
+  }
+
+  .app-icon div {
+    width: 55px;
+    height: 55px;
+  }
+
+  .window {
+    width: 94%;
+  }
+
+  .window-content {
+    padding: 16px;
+  }
+
+  .dock {
+    max-width: 95%;
+    gap: 5px;
+    padding: 9px;
+  }
+}
